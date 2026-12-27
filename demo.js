@@ -1,4 +1,4 @@
-// Made-up data for the public demo. Dates move with today, and nothing is saved.
+// Made-up data for the public demo. Dates move with today and nothing is saved.
 window.demoData=()=>{
  const p=n=>String(n).padStart(2,'0'),D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())},m={},st=(a,n)=>a.map((t,i)=>({t,done:i<n,on:i<n?D(i-n):''}));
  [['design','Design review',4,'','Projects'],['exam','Midterm exams',24,29,'Academics'],['fest','College fest',41,42,'Campus'],['home','Trip home',60,64,'Life']].forEach(([i,title,a,b,area])=>m['dates/'+i]={title,date:D(a),end:b===''?'':D(b),area,note:'',rest:false});

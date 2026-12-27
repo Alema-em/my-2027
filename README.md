@@ -4,11 +4,11 @@
 
 [**Try the live demo**](https://alema-em.github.io/my-2027/#demo) (sample data, nothing is saved)
 
-![Four screens: today's plan, projects, a spoken diary entry turned into updates, and the look-back page](docs/cover.png)
+![Four screens: today's plan, projects, a spoken diary entry turned into updates and the look-back page](docs/cover.png)
 
 ## Why I built it
 
-Most planners give you more to manage. I wanted one I could open in the morning and simply follow, and that I could talk to at night when I was too tired to type.
+Most planners give you more to manage. I wanted one I could open in the morning and simply follow and that I could talk to at night when I was too tired to type.
 
 ## What it does
 
