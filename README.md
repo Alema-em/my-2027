@@ -29,7 +29,7 @@ Plain HTML, CSS and JavaScript. No framework, build step or server.
 | Voice | The browser's Web Speech API, with keyboard dictation as the fallback |
 | Understanding speech | A small parser on the device: number words, dates, negation ("didn't finish") and word overlap to match what you said to a project step |
 | Storage | `localStorage`, with a second copy in IndexedDB that restores the first if it's lost |
-| Offline | A service worker that serves the saved copy first and updates in the background |
+| Offline | A service worker that loads the newest version online and the saved copy when offline or slow |
 | Private data | The starting plan is encrypted with AES-GCM, using a key derived with PBKDF2 |
 
 ## Decisions worth explaining
