@@ -82,6 +82,7 @@ input,select,textarea{width:100%;min-height:48px;font-size:16px;background:var(-
 <dialog id="wo"><div id="wob"></div></dialog>
 <dialog id="sheet"><form id="form"></form></dialog>
 <div id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<script src="demo.js"></script>
 <script src="local.js"></script>
 <script>
 {
@@ -119,7 +120,7 @@ const coming=()=>L('dates').filter(x=>diff(x.end||x.date)>=0).sort(by('date')),o
 const sec=(h,add,body)=>`<section><div class="head"><h2>${h}</h2>${add?`<button type="button" class="txt" data-add="${add}">Add</button>`:''}</div>${body}</section>`,none=t=>`<p class="empty">${t}</p>`;
 const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
 
-const START='2027-01-08',SEM='2027-01-22',END='2027-06-05',on=(x,t)=>x.date<=t&&(x.end||x.date)>=t,add=(t,n)=>{const d=day(t);d.setDate(d.getDate()+n);return iso(d)};
+const START=window.DEMO?'2000-01-01':'2027-01-08',SEM=window.DEMO?'2000-01-01':'2027-01-22',END=window.DEMO?'2999-01-01':'2027-06-05',on=(x,t)=>x.date<=t&&(x.end||x.date)>=t,add=(t,n)=>{const d=day(t);d.setDate(d.getDate()+n);return iso(d)};
 const rank=(x,t)=>x.due&&x.due<=add(t,21)&&x.due>=add(t,-10)?'0'+x.due:'1'+String((L('projects').indexOf(x)*7+Math.floor(day(t)/864e5))%Math.max(1,L('projects').length)).padStart(2,'0');
 const live=(t=now())=>L('projects').filter(x=>x.status==='Active'&&(!x.start||x.start<=t)&&(x.steps||[]).some(s=>!s.done)&&!(x.event&&x.due<t)).sort((a,b)=>rank(a,t).localeCompare(rank(b,t))),next=x=>(x.steps||[]).find(s=>!s.done);
 const wkOf=()=>{const m=iso(monday());return[...Array(7)].map((_,i)=>add(m,i))},sentWk=()=>{const w=wkOf();return L('apps').filter(x=>w.includes(x.sent)).length};
@@ -156,7 +157,7 @@ today(){
  :`<div class="main"><p>Your one main thing</p><p class="big">${esc(title)}</p><p>${esc(why)}</p><div class="row">${d?.done?`<button type="button" class="btn q" data-main="undo">Not done yet</button>`:`<button type="button" class="btn" data-main="done" data-k="${mk||''}">Done</button>`}<button type="button" class="btn q" data-edit="days/${t}">Change</button><button type="button" class="btn q" data-hard>Hard day?</button></div></div>`;
  if(hard)return top;
  const O=['Any time','Morning','Midday','Afternoon','Evening'],P0=plan(t),P=[...P0,...Object.entries(ck).filter(([k])=>!P0.some(x=>x.k===k)).map(([k,c])=>({k,slot:k[0]==='_'?'Afternoon':'Any time',title:c.t,sub:'',go:k[0]==='_'?'projects':'steps'}))].filter(x=>x.k!==mk).sort((a,b)=>O.indexOf(a.slot)-O.indexOf(b.slot));let sl='';
- return top+(L('talks').length&&!(+localStorage.getItem('saved')>Date.now()-12096e5)?'<section><button type="button" class="panel" style="width:100%;border:0;text-align:start" data-backup><b>Keep your year safe</b><p class="soft">Tap to save a copy to your Files or Drive. Takes ten seconds.</p></button></section>':'')+sec(rest?'If you feel like it':'The rest of today','',P.map(x=>(x.slot!==sl?`<p class="slot">${sl=x.slot}</p>`:'')+planRow(x,ck[x.k])).join(''))
+ return top+(!window.DEMO&&L('talks').length&&!(+localStorage.getItem('saved')>Date.now()-12096e5)?'<section><button type="button" class="panel" style="width:100%;border:0;text-align:start" data-backup><b>Keep your year safe</b><p class="soft">Tap to save a copy to your Files or Drive. It’s smaller than one photo.</p></button></section>':'')+sec(rest?'If you feel like it':'The rest of today','',P.map(x=>(x.slot!==sl?`<p class="slot">${sl=x.slot}</p>`:'')+planRow(x,ck[x.k])).join(''))
  +sec('Coming up','dates',coming().slice(0,4).map(dateRow).join('')||none('No dates yet.'))
  +(rest?'':sec('Tomorrow','',plan(add(t,1)).filter(x=>x.k!=='steps').map(x=>`<div class="li" style="grid-template-columns:92px minmax(0,1fr)"><span class="soft">${x.slot}</span><b>${esc(x.title)}</b></div>`).join('')))
  +(ph?`<section><button type="button" class="panel" style="width:100%;border:0;text-align:start" data-edit="phases/${esc(ph.id)}"><span class="soft sm">Until ${fmt(ph.end)}</span><h2 style="margin:4px 0 6px">${esc(ph.title)}</h2><p>${esc(ph.note)}</p></button></section>`:'')},
