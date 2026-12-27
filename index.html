@@ -289,7 +289,7 @@ let seen=now();setInterval(()=>{if(seen!==now()){seen=now();render()}},6e4);docu
 async function start(st={}){
  st=st||{};if(I[st.tab])tab=st.tab;render();
  const slow=setTimeout(()=>{if(!Object.keys(ready).length){err='Your plan isn’t loading';render()}},12000);
- db=window.claude?.use?await window.claude.use('db'):null;
+ db=window.planner?.use?await window.planner.use('db'):null;
  if(!db){clearTimeout(slow);err='Your plan isn’t loading';return render()}
  for(const c in S)db.collection(c).onSnapshot(q=>{clearTimeout(slow);err='';D[c]=q.docs.map(x=>({...x.data(),id:x.id}));ready[c]=1;render()},()=>{if(!ready[c]){err='Your plan isn’t loading';render()}});
  if(st.sheet&&S[st.sheet.c])sheet(st.sheet.c,st.sheet.id,st.sheet.v)}
@@ -369,7 +369,7 @@ V.back=()=>{const D0={},push=(d,x)=>{if(d)(D0[d]??=[]).push(x)};
 const found=g=>Object.entries(g).map(([m,a])=>`<section><h2>${day(m+'-01').toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</h2>${a.map(([d,x])=>`<div style="border-top:1px solid var(--line);padding:14px 0;margin-top:10px"><b>${fmt(d,{weekday:'long',day:'numeric',month:'short'})}</b>${x.filter(y=>y.q).map(y=>`<button type="button" class="open" style="display:block;width:100%;font:400 20px/1.35 Gloock,Georgia,serif;margin:6px 0" data-edit="talks/${esc(y.id)}">${esc(y.q)}</button>`).join('')}<p class="soft">${esc(x.filter(y=>y.t).map(y=>y.t).join(' · '))}</p></div>`).join('')}</section>`).join('')||none(find?'Nothing matches that.':'Your story starts today. Tap Talk tonight and tell it about your day.');
 $('view').addEventListener('input',e=>{if(e.target.id==='find'){find=e.target.value;const v=document.createElement('div');v.innerHTML=V.back();$('found').innerHTML=v.querySelector('#found').innerHTML}});
 
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({tab,sheet:$('sheet').open?{...cur,v:Object.fromEntries(S[cur.c][1].map(([k,,t])=>[k,t==='check'?$('f-'+k).checked:$('f-'+k).value]))}:null}));
+const hot=window.planner?.hot;hot?.snapshot?.(()=>({tab,sheet:$('sheet').open?{...cur,v:Object.fromEntries(S[cur.c][1].map(([k,,t])=>[k,t==='check'?$('f-'+k).checked:$('f-'+k).value]))}:null}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

@@ -1,5 +1,5 @@
 // Online: always the newest version. Offline or slow: the saved copy.
-const C='my2027-4',F=['./','index.html','local.js','demo.js','plan.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
+const C='my2027-5',F=['./','index.html','local.js','demo.js','plan.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('my2027-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 self.addEventListener('fetch',e=>{

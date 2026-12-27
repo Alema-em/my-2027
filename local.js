@@ -24,7 +24,7 @@ function gate(done){
  if(standalone||!/iPhone|iPad|Android/.test(navigator.userAgent))show();
  else{g.innerHTML=`<div style="max-width:440px;margin:auto;display:grid;gap:18px"><h1 style="font-size:46px">Put this on your phone first</h1>${ios?'<p>1. Tap the Share button, the square with an arrow.</p><p>2. Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</p>':'<p>1. Tap the three dots at the top right.</p><p>2. Tap <b>Add to Home screen</b> or <b>Install app</b>.</p>'}<p>3. Close this and open <b>2027</b> from your home screen.</p><button type="button" style="background:none;border:0;text-decoration:underline;font-weight:600;color:inherit">Use it here instead</button></div>`;g.querySelector('button').onclick=show}
  document.body.append(g)}
-window.claude={use:async n=>{if(n!=='db')return null;if(!M){const o=await idb('readonly',s=>s.get('m'));if(o){M=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}}if(!M)await new Promise(r=>gate(r));return db}};
+window.planner={use:async n=>{if(n!=='db')return null;if(!M){const o=await idb('readonly',s=>s.get('m'));if(o){M=o;try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}}if(!M)await new Promise(r=>gate(r));return db}};
 const kept=()=>{try{localStorage.setItem('saved',Date.now())}catch(e){}document.dispatchEvent(new Event('visibilitychange'))};
 const say=t=>{const e=document.getElementById('toast');e.firstChild.textContent=t;e.lastElementChild.hidden=true;e.hidden=false;setTimeout(()=>e.hidden=true,5000)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
