@@ -8,7 +8,7 @@
 
 ## Why I built it
 
-Most planners give you more to manage. I wanted one I could open in the morning and simply follow and that I could talk to at night when I was too tired to type.
+Most planners give you more to manage. I wanted one I could simply follow in the morning. At night, when I was too tired to type, I wanted to just talk to it.
 
 ## What it does
 
